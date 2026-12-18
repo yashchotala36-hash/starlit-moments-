@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Ananya</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#100c20;
+  color:#fff0f7;
+  font-family:Georgia,serif;
+  overflow-x:hidden;
+}
+.hero{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:45px 30px;
+  position:relative;
+  background:
+  radial-gradient(ellipse at 50% 90%,#9b426e88,transparent 55%),
+  linear-gradient(145deg,#100c26,#32172f,#170e2b);
+}
+.kicker{
+  color:#f7b8d9;
+  letter-spacing:5px;
+  font-size:11px;
+  text-transform:uppercase;
+}
+h1{
+  font-size:clamp(48px,11vw,85px);
+  font-weight:normal;
+  line-height:1.12;
+  margin:25px 0;
+  text-shadow:0 0 35px #fa91ce;
+}
+.pink{color:#ffb8df;font-style:italic}
+.hero p{line-height:2;color:#f6d9eb;max-width:420px}
+button{
+  border:1px solid #ffb9df;
+  background:linear-gradient(120deg,#a9477c,#68315e);
+  color:white;
+  border-radius:40px;
+  padding:15px 28px;
+  font:15px Georgia;
+  margin-top:30px;
+  cursor:pointer;
+  box-shadow:0 0 25px #f38bc455;
+}
+button:active{transform:scale(.97)}
+.side{
+  position:fixed;
+  top:35%;
+  z-index:8;
+  writing-mode:vertical-rl;
+  color:#ffc2e4;
+  letter-spacing:7px;
+  font-size:11px;
+  text-shadow:0 0 15px #ff6fbd;
+  pointer-events:none;
+}
+.left{left:7px}
+.right{right:7px;transform:rotate(180deg)}
+section{
+  padding:90px 42px;
+  min-height:85vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  background:
+  radial-gradient(ellipse at 50% 50%,#702b5540,transparent 70%),
+  #160e27;
+  border-top:1px solid #ffc0df20;
+}
+section:nth-of-type(even){
+  background:
+  radial-gradient(ellipse at 50% 50%,#b24e7940,transparent 70%),
+  #241027;
+}
+h2{
+  font-size:clamp(32px,7vw,51px);
+  font-weight:normal;
+  color:#ffd0e8;
+  margin:18px 0 25px;
+  text-shadow:0 0 20px #e98bc2;
+}
+.small-title{
+  color:#ef9fc9;
+  font-size:11px;
+  letter-spacing:5px;
+}
+.card{
+  max-width:540px;
+  width:100%;
+  padding:28px 23px;
+  border:1px solid #ffc4e444;
+  border-radius:22px;
+  background:#ffffff09;
+  backdrop-filter:blur(8px);
+  box-shadow:0 0 40px #e987bd12;
+  line-height:2;
+  color:#f8dfed;
+  font-size:16px;
+}
+.flowers{
+  font-size:35px;
+  line-height:2;
+  margin:20px;
+  filter:drop-shadow(0 0 12px #ff9ccc);
+}
+.letter{
+  max-width:530px;
+  text-align:left;
+  line-height:2.05;
+  color:#f8ddec;
+  font-size:16px;
+  padding:26px;
+  border-left:2px solid #f6a9d2;
+  background:#ffffff08;
+  border-radius:0 18px 18px 0;
+}
+.list{
+  display:grid;
+  gap:13px;
+  width:100%;
+  max-width:510px;
+}
+.item{
+  border:1px solid #f4b4d733;
+  background:#ffffff0a;
+  padding:17px;
+  border-radius:15px;
+  color:#f9dbea;
+  line-height:1.7;
+  text-align:left;
+}
+.item span{color:#ffacd5;font-size:21px}
+.big-quote{
+  font-size:clamp(25px,6vw,39px);
+  line-height:1.6;
+  color:#ffd1e8;
+  max-width:580px;
+}
+.footer{
+  min-height:100svh;
+  background:
+  radial-gradient(ellipse at 50% 75%,#ad4c8555,transparent 60%),
+  #110b20;
+}
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity 1s ease,transform 1s ease;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+#secret{display:none;margin-top:25px}
+.petal{
+  position:fixed;
+  top:-30px;
+  z-index:10;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(600deg);opacity:0}
+}
+.star{
+  position:fixed;
+  color:#fff0bd;
+  pointer-events:none;
+  z-index:1;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.2;transform:scale(.6)}}
+@media(max-width:500px){
+  section{padding:85px 38px;min-height:90vh}
+  .card,.letter{font-size:14px;padding:22px}
+  .side{font-size:9px;letter-spacing:5px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="side left">LOVE YOU • LOVE YOU • LOVE YOU •</div>
+<div class="side right">LOVE YOU • LOVE YOU • LOVE YOU •</div>
+<div id="sky"></div>
+
+<header class="hero">
+  <div class="kicker">A little something made for you</div>
+  <h1>For You,<br><span class="pink">Ananya</span> ♡</h1>
+  <div class="flowers">🌸 🦋 🌷</div>
+  <p>
+    Not just a website, but a little world
+    filled with flowers, dreams and
+    beautiful words for someone special.
+  </p>
+  <button onclick="document.getElementById('garden').scrollIntoView()">
+    Enter Your World ✨
+  </button>
+  <p style="margin-top:45px;font-size:12px;letter-spacing:3px">
+    SCROLL DOWN TO EXPLORE ↓
+  </p>
+</header>
+
+<section id="garden">
+  <div class="reveal">
+    <div class="small-title">CHAPTER 01 · YOUR WORLD</div>
+    <h2>A Garden Made For You</h2>
+    <div class="flowers">🌹 🌸 🌷 🦋 🌺</div>
+    <div class="card">
+      Imagine a place where the flowers never fade,
+      the stars never stop shining and every little
+      corner feels peaceful.
+
+      That's what I wanted this little world to feel like.
+      A beautiful place with your name on it.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="small-title">CHAPTER 02 · A LITTLE LETTER</div>
+    <h2>Dear Ananya,</h2>
+    <div class="letter">
+      I don't always know how to put every feeling
+      into words, but I wanted to make something
+      special for you.
+
+      Sometimes it's the smallest moments that
+      become the sweetest memories. A random
+      conversation, a silly joke, a little smile,
+      or simply knowing that you're there.
+
+      I hope this page reminds you that you are
+      appreciated, valued and special.
+
+      This little corner of the internet is yours. ♡
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="small-title">CHAPTER 03 · TEN LITTLE THINGS</div>
+    <h2>Things That Make You Special</h2>
+    <div class="list">
+      <div class="item"><span>01 ✿</span><br>Your little smile that brightens an ordinary day.</div>
+      <div class="item"><span>02 ✿</span><br>The way you make simple conversations memorable.</div>
+      <div class="item"><span>03 ✿</span><br>Your unique way of seeing the world.</div>
+      <div class="item"><span>04 ✿</span><br>Your little jokes and funny moments.</div>
+      <div class="item"><span>05 ✿</span><br>The kindness you show to people.</div>
+      <div class="item"><span>06 ✿</span><br>Your beautiful and interesting personality.</div>
+      <div class="item"><span>07 ✿</span><br>The memories we keep making together.</div>
+      <div class="item"><span>08 ✿</span><br>The little details that make you, YOU.</div>
+      <div class="item"><span>09 ✿</span><br>Your dreams and everything you want to achieve.</div>
+      <div class="item"><span>10 ✿</span><br>Simply being the wonderful person you are.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="small-title">CHAPTER 04 · FLOWERS FOR YOU</div>
+    <h2>If I Could Give You A Garden</h2>
+    <div class="flowers" style="font-size:48px">
+      🌷 🌸 🌹<br>🌺 🌼 🌷<br>🌸 🌹 🌺
+    </div>
+    <div class="card">
+      I'd fill it with your favourite colours,
+      little glowing lights, butterflies and
+      flowers that bloom every morning.
+
+      And whenever you visited, there would
+      always be something new waiting for you.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="small-title">CHAPTER 05 · UNDER THE MOON</div>
+    <h2>A Wish For You</h2>
+    <div class="big-quote">
+      "May your days be full of sunshine,
+      your nights full of peaceful dreams,
+      and your life full of beautiful
+      little surprises." 
+    </div>
+    <div class="flowers">🌙 ✨ 🦋</div>
+  </div>
+</section>
+
+<section>
+  <div class="reveal">
+    <div class="small-title">CHAPTER 06 · SOMETHING SECRET</div>
+    <h2>One Last Little Surprise</h2>
+    <div class="card">
+      There's one more message hidden here.
+      Tap the button whenever you're ready. ♡
+    </div>
+    <button onclick="showSecret()">Open My Secret Message 💌</button>
+    <div id="secret" class="card">
+      Ananya, I hope you never forget how
+      wonderful you are.
+
+      Keep smiling, keep dreaming and keep
+      being yourself.
+
+      You deserve happiness, kindness and
+      all the beautiful things life has to offer.
+
+      <br><br>
+      <span style="font-size:24px;color:#ffb8dc">
+        LOVE YOU, ANANYA ♡
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="footer">
+  <div class="reveal">
+    <div class="small-title">THE END · BUT NOT THE MEMORIES</div>
+    <div class="flowers" style="font-size:55px">🌸 🦋 🌸</div>
+    <h2>You Are My Favourite Person</h2>
+    <p class="big-quote">
+      Some things don't need a grand reason
+      to be special.
+
+      This little world exists simply
+      because you're worth celebrating.
+    </p>
+    <div class="flowers">♡ 🌷 ♡</div>
+    <p style="letter-spacing:4px;color:#f6b8d9">
+      MADE ESPECIALLY FOR ANANYA
+    </p>
+  </div>
+</section>
+
+<script>
+const sky=document.getElementById("sky");
+
+for(let i=0;i<65;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.textContent="✦";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.fontSize=(5+Math.random()*10)+"px";
+  s.style.animationDelay=Math.random()*3+"s";
+  sky.appendChild(s);
+}
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+function petal(){
+  let p=document.createElement("div");
+  p.className="petal";
+  p.textContent=["🌸","🌷","✨","💗","🌺"][Math.floor(Math.random()*5)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.fontSize=(13+Math.random()*15)+"px";
+  p.style.animationDuration=(7+Math.random()*8)+"s";
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),16000);
+}
+setInterval(petal,650);
+
+function showSecret(){
+  let box=document.getElementById("secret");
+  box.style.display="block";
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+</script>
+
+</body>
+  </html>
+  
